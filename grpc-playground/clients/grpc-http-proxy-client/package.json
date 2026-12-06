@@ -1,0 +1,12 @@
+{
+  "name": "@grpc-playground/grpc-http-proxy-client",
+  "version": "0.0.1",
+  "private": true,
+  "main": "src/index.ts",
+  "dependencies": {
+    "buffer-json": "2.0.0"
+  },
+  "devDependencies": {
+    "@types/buffer-json": "2.0.3"
+  }
+}

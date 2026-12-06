@@ -1,0 +1,27 @@
+{
+  "name": "@grpc-playground/index-page",
+  "version": "0.0.1",
+  "private": true,
+  "main": "src/index.ts",
+  "dependencies": {
+    "@atls-ui-parts/layout": "1.0.13",
+    "@grpc-playground/data-registry": "workspace:0.0.1",
+    "@grpc-playground/editor-fragment": "workspace:0.0.1",
+    "@grpc-playground/proto-registry": "workspace:0.0.1",
+    "@grpc-playground/sidebar-fragment": "workspace:0.0.1",
+    "@grpc-playground/tabs-fragment": "workspace:0.0.1",
+    "history": "5.3.0",
+    "react-router-dom": "6.16.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vanilla-extract/css": "1.21.3",
+    "@vanilla-extract/dynamic": "2.1.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "peerDependencies": {
+    "react": "*"
+  }
+}

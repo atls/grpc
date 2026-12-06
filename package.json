@@ -5,7 +5,8 @@
   "type": "module",
   "workspaces": [
     "packages/**/*",
-    "!packages/**/proto"
+    "!packages/**/proto",
+    "grpc-playground/**/*"
   ],
   "lint-staged": {
     "*.{yml,yaml,json,graphql,md}": "yarn format",
@@ -16,16 +17,9 @@
     "*.{test,spec}.{ts,tsx}": "yarn test unit"
   },
   "devDependencies": {
-    "@atls/raijin": "1.1.1",
-    "@types/node": "22.20.0"
-  },
-  "dependenciesMeta": {
-    "@grpc/grpc-js@1.5.5": {
-      "unplugged": true
-    },
-    "grpc_tools_node_protoc_ts@5.2.2": {
-      "unplugged": true
-    }
+    "@atls/raijin": "2.1.2",
+    "@types/node": "24.19.1",
+    "typescript": "5.9.3"
   },
   "packageManager": "yarn@4.18.0",
   "linterIgnorePatterns": [

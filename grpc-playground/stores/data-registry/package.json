@@ -1,0 +1,21 @@
+{
+  "name": "@grpc-playground/data-registry",
+  "version": "0.0.1",
+  "private": true,
+  "main": "src/index.ts",
+  "dependencies": {
+    "@grpc-playground/proto-registry": "workspace:0.0.1",
+    "events": "3.3.0",
+    "lodash.set": "4.3.2"
+  },
+  "devDependencies": {
+    "@types/events": "3.0.0",
+    "@types/lodash.set": "4.3.7",
+    "@types/react": "19.3.0",
+    "protobufjs": "7.2.5",
+    "react": "19.3.1"
+  },
+  "peerDependencies": {
+    "react": "*"
+  }
+}

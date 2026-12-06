@@ -1,0 +1,11 @@
+releases:
+  "@atls/grpc-playground-app": patch
+
+undecided:
+  - "@grpc-playground/grpc-http-proxy-client"
+  - "@grpc-playground/editor-fragment"
+  - "@grpc-playground/sidebar-fragment"
+  - "@grpc-playground/tabs-fragment"
+  - "@grpc-playground/index-page"
+  - "@grpc-playground/data-registry"
+  - "@grpc-playground/proto-registry"
