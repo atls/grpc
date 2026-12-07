@@ -38,8 +38,8 @@ export const RepeatedField = ({ name, path, children }: RepeatedFieldProps) => {
 
   const onRemove = useCallback(
     (index: number) => {
-      setKeys((current) => current.filter((_key, itemIndex) => index === itemIndex))
-      onChange(value.filter((_, i) => index === i))
+      setKeys((current) => current.filter((_key, itemIndex) => itemIndex !== index))
+      onChange(value.filter((_, itemIndex) => itemIndex !== index))
     },
     [value, onChange]
   )
