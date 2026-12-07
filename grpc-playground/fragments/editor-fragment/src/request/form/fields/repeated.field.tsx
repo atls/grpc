@@ -32,7 +32,7 @@ export const RepeatedField = ({ name, path, children }: RepeatedFieldProps) => {
       const key = String(nextKey.current)
       nextKey.current += 1
       setKeys((current) => [...current, key])
-      onChange([...value, value[0]])
+      onChange([...value, structuredClone(value[0])])
     }
   }, [value, onChange])
 
