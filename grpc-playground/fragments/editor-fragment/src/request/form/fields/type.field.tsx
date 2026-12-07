@@ -19,9 +19,10 @@ import { ScalarField }            from './scalar.field'
 export interface TypeFieldProps {
   field: Field
   path: Array<string>
+  ancestors: Array<Type>
 }
 
-const RepeatedTypeField = ({ field, path }: TypeFieldProps) => (
+const RepeatedTypeField = ({ field, path, ancestors }: TypeFieldProps) => (
   <RepeatedField
     name={field.name}
     path={path}
@@ -34,33 +35,40 @@ const RepeatedTypeField = ({ field, path }: TypeFieldProps) => (
         <TypeFields
           key={childPath.join('.')}
           path={childPath}
-          fields={field.resolvedType.fieldsArray}
+          type={field.resolvedType}
+          ancestors={ancestors}
         />
       ) : (
-        <TypeField key={childPath.join('.')} field={field} path={childPath} />
+        <TypeField key={childPath.join('.')} field={field} path={childPath} ancestors={ancestors} />
       )
     }
   </RepeatedField>
 )
 
 export interface TypeFieldsProps {
-  fields: Array<Field>
+  type: Type
   path?: Array<string>
+  ancestors?: Array<Type>
 }
 
-export const TypeFields = ({ fields = [], path = [] }: TypeFieldsProps) => {
-  const nodes = fields.reduce<Array<React.ReactElement>>((result, field) => {
+export const TypeFields = ({ type, path = [], ancestors = [] }: TypeFieldsProps) => {
+  const ancestry = [...ancestors, type]
+  const nodes = type.fieldsArray.reduce<Array<React.ReactElement>>((result, field) => {
     field.resolve()
 
-    if (field.parent !== field.resolvedType) {
-      const fieldPath = [...path, field.name]
-      const key = fieldPath.join('.')
+    if (field.resolvedType instanceof Type && ancestry.includes(field.resolvedType)) {
+      return result
+    }
 
-      if (field.repeated) {
-        result.push(<RepeatedTypeField key={key} field={field} path={fieldPath} />)
-      } else {
-        result.push(<TypeField key={key} field={field} path={fieldPath} />)
-      }
+    const fieldPath = [...path, field.name]
+    const key = fieldPath.join('.')
+
+    if (field.repeated) {
+      result.push(
+        <RepeatedTypeField key={key} field={field} path={fieldPath} ancestors={ancestry} />
+      )
+    } else {
+      result.push(<TypeField key={key} field={field} path={fieldPath} ancestors={ancestry} />)
     }
 
     return result
@@ -69,7 +77,7 @@ export const TypeFields = ({ fields = [], path = [] }: TypeFieldsProps) => {
   return <>{nodes}</>
 }
 
-const TypeField = ({ field, path }: TypeFieldProps) => {
+const TypeField = ({ field, path, ancestors }: TypeFieldProps) => {
   const key = path.join('.')
 
   if (field instanceof MapField) {
@@ -79,7 +87,7 @@ const TypeField = ({ field, path }: TypeFieldProps) => {
   if (field.resolvedType instanceof Type) {
     return (
       <GroupField key={key} name={field.name} path={path}>
-        <TypeFields fields={field.resolvedType.fieldsArray} path={path} />
+        <TypeFields type={field.resolvedType} path={path} ancestors={ancestors} />
       </GroupField>
     )
   }
@@ -92,5 +100,5 @@ const TypeField = ({ field, path }: TypeFieldProps) => {
     return <ScalarField key={key} field={field} path={path} />
   }
 
-  return <TypeField key={key} field={field.resolve()} path={path} />
+  return null
 }
