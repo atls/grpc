@@ -60,7 +60,7 @@ export const buildScalarValue = (type: string, fieldName: string) => {
 export const buildEnum = (enumType: Enum) => {
   const [enumKey] = Object.keys(enumType.values)
 
-  return { value: enumType.values[enumKey] }
+  return enumType.values[enumKey]
 }
 
 export const buildScalar = (field: Field) => ({
