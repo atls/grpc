@@ -18,23 +18,28 @@ import { useField }          from '../form'
 interface RepeatedFieldProps {
   name: string
   path: Array<string>
+  getDefaultItem: () => unknown
   children: (path: Array<string>) => ReactNode
 }
 
-export const RepeatedField = ({ name, path, children }: RepeatedFieldProps) => {
+export const RepeatedField = ({ name, path, getDefaultItem, children }: RepeatedFieldProps) => {
   const [fieldValue, onChange] = useField(path)
   const value: Array<unknown> = Array.isArray(fieldValue) ? fieldValue : []
   const nextKey = useRef(value.length)
   const [keys, setKeys] = useState(() => value.map((_item, index) => String(index)))
 
   const onAdd = useCallback(() => {
-    if (value.length > 0) {
-      const key = String(nextKey.current)
-      nextKey.current += 1
-      setKeys((current) => [...current, key])
-      onChange([...value, structuredClone(value[0])])
+    const item = value.length > 0 ? structuredClone(value[0]) : getDefaultItem()
+
+    if (item === undefined) {
+      return
     }
-  }, [value, onChange])
+
+    const key = String(nextKey.current)
+    nextKey.current += 1
+    setKeys((current) => [...current, key])
+    onChange([...value, item])
+  }, [getDefaultItem, value, onChange])
 
   const onRemove = useCallback(
     (index: number) => {

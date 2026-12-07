@@ -1,3 +1,7 @@
+import type { Type }       from 'protobufjs'
+
+import { buildTypeFields } from '@grpc-playground/proto-registry'
+
 export const getSchemaFieldData = (field: unknown): unknown => {
   if (Array.isArray(field)) {
     return (field as Array<unknown>).map(getSchemaFieldData)
@@ -26,3 +30,9 @@ export const getSchemaData = (input: Record<string, unknown> = {}): Record<strin
     }),
     {}
   )
+
+export const getDefaultRepeatedItem = (type: Type, name: string): unknown => {
+  const items = getSchemaFieldData(buildTypeFields(type)[name])
+
+  return Array.isArray(items) ? items[0] : undefined
+}
