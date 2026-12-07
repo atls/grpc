@@ -51,7 +51,7 @@ export const buildScalarValue = (type: string, fieldName: string) => {
     case 'float':
       return 1.1
     case 'bytes':
-      return new TextEncoder().encode('Hello')
+      return btoa('Hello')
     default:
       return null
   }
