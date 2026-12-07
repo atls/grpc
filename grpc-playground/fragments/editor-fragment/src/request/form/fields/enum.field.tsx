@@ -11,12 +11,22 @@ interface EnumFieldProps {
 
 export const EnumField = ({ field, path }: EnumFieldProps) => {
   const [value, onChange] = useField(path)
+  const selectedValue = typeof value === 'string' ? (field.values[value] ?? value) : value
 
   return (
     <div style={{ padding: '16px 16px' }}>
-      <select onChange={onChange}>
+      <select
+        value={
+          typeof selectedValue === 'number' || typeof selectedValue === 'string'
+            ? selectedValue
+            : ''
+        }
+        onChange={(event) => {
+          onChange(Number(event.currentTarget.value))
+        }}
+      >
         {Object.keys(field.values).map((label) => (
-          <option key={label} value={field.values[label]} selected={field.values[label] === value}>
+          <option key={label} value={field.values[label]}>
             {label}
           </option>
         ))}
