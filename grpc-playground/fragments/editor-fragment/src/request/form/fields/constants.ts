@@ -16,6 +16,6 @@ export const TEXT_TYPES = ['string']
 
 export const BOOLEAN_TYPES = ['bool']
 
-export const BYTES_TYPES = ['butes']
+export const BYTES_TYPES = ['bytes']
 
 export const SCALAR_TYPES = [...NUMBER_TYPES, ...TEXT_TYPES, ...BOOLEAN_TYPES, ...BYTES_TYPES]
