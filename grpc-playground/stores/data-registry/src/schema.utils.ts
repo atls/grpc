@@ -12,9 +12,8 @@ export const getSchemaFieldData = (field: unknown): unknown => {
   }
 
   const data = field as Record<string, unknown>
-  const keys = Object.keys(data)
 
-  if (keys.includes('type') && keys.includes('name') && keys.includes('value')) {
+  if (typeof data.type === 'string' && typeof data.name === 'string' && 'value' in data) {
     return data.value
   }
 
