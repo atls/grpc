@@ -30,7 +30,11 @@ export const FormRequest = ({ service, method }: FormRequestProps) => {
   }
 
   return (
-    <Form data={dataRegistry?.getServiceMethodData(service, method)} onChange={onChange}>
+    <Form
+      key={`${service}/${method}`}
+      data={dataRegistry?.getServiceMethodData(service, method)}
+      onChange={onChange}
+    >
       <TypeFields type={messageType} />
     </Form>
   )
