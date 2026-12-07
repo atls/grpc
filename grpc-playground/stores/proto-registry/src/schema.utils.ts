@@ -72,11 +72,13 @@ export const buildTypeFields = (
   type: Type,
   stackDepth: Record<string, number> = {}
 ): Record<string, unknown> => {
-  if ((stackDepth[type.name] ?? 0) > MAX_STACK_SIZE) {
+  const depth = stackDepth[type.fullName] ?? 0
+
+  if (depth > MAX_STACK_SIZE) {
     return {}
   }
 
-  stackDepth[type.name] = (stackDepth[type.name] ?? 0) + 1
+  const nextDepth = { ...stackDepth, [type.fullName]: depth + 1 }
 
   const buildField = (field: Field): unknown => {
     if (field instanceof MapField) {
@@ -95,7 +97,7 @@ export const buildTypeFields = (
                   fields[oneOf.name] = buildField(oneOf.fieldsArray[0])
                   return fields
                 }, {})
-              : buildTypeFields(resolvedType, stackDepth)
+              : buildTypeFields(resolvedType, nextDepth)
         } else if (resolvedType instanceof Enum) {
           mockPropertyValue = buildEnum(resolvedType)
         } else {
@@ -107,7 +109,7 @@ export const buildTypeFields = (
     }
 
     if (field.resolvedType instanceof Type) {
-      return buildTypeFields(field.resolvedType, stackDepth)
+      return buildTypeFields(field.resolvedType, nextDepth)
     }
 
     if (field.resolvedType instanceof Enum) {
